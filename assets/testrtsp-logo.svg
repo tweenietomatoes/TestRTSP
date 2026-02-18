@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 272.5 80"
+     role="img"
+     aria-label="test/RTSP logo">
+  <title>test/RTSP.</title>
+  <desc>Logo for the test/RTSP project.</desc>
+
+  <defs>
+    <filter id="dot-glow" x="-100%" y="-100%" width="300%" height="300%" filterUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="blur"/>
+      <feColorMatrix in="blur" type="matrix"
+        values="1 0 0 0 0
+                0 1 0 0 0
+                0 0 1 0 0
+                0 0 0 0.35 0"
+        result="glow"/>
+      <feMerge>
+        <feMergeNode in="glow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g id="logo">
+    <g id="logotype">
+      <path d="M549 1118H319V1384H183V1118H17V1000H183V255C183 81 290 -23 468 -11C503 -10 541 -4 570 5L542 122C518 117 488 112 469 111C367 101 319 153 319 264V1000H549Z" fill="#000000" transform="translate(10.00,58.00) scale(0.026367,-0.026367)"/>
+      <path d="M624 -24C849 -24 1001 98 1052 239L923 280C882 182 782 98 625 98C399 98 256 264 250 518H1079V577C1079 957 848 1133 603 1133C311 1133 113 890 113 552C113 213 311 -24 624 -24ZM250 635C262 841 401 1011 603 1011C803 1011 928 852 942 635Z" fill="#000000" transform="translate(24.61,58.00) scale(0.026367,-0.026367)"/>
+      <path d="M527 -24C774 -24 945 113 945 304C945 452 852 552 662 598L491 639C353 672 291 731 291 825C291 936 398 1015 546 1015C693 1015 768 939 803 837L927 869C875 1030 756 1133 545 1133C319 1133 154 1004 154 817C154 666 249 566 441 520L623 476C744 447 805 386 805 296C805 183 694 97 525 97C377 97 279 162 247 297L117 266C157 78 307 -24 527 -24Z" fill="#000000" transform="translate(54.41,58.00) scale(0.026367,-0.026367)"/>
+      <path d="M549 1118H319V1384H183V1118H17V1000H183V255C183 81 290 -23 468 -11C503 -10 541 -4 570 5L542 122C518 117 488 112 469 111C367 101 319 153 319 264V1000H549Z" fill="#000000" transform="translate(80.78,58.00) scale(0.026367,-0.026367)"/>
+      <path d="M660 1560H533L53 -224H180Z" fill="#000000" transform="translate(95.39,58.00) scale(0.026367,-0.026367)"/>
+      <path d="M135 0H440V532H680L964 0H1302L985 581C1155 654 1249 801 1249 1005C1249 1298 1055 1490 716 1490H135ZM440 779V1238H659C846 1238 934 1155 934 1005C934 856 846 779 660 779Z" fill="#000000" transform="translate(112.69,58.00) scale(0.026367,-0.026367)"/>
+      <path d="M75 1237H531V0H837V1237H1292V1490H75Z" fill="#000000" transform="translate(146.65,58.00) scale(0.026367,-0.026367)"/>
+      <path d="M681 -22C1043 -22 1256 153 1256 424C1256 674 1062 802 811 860L676 893C550 923 438 970 438 1081C438 1181 526 1253 682 1253C835 1253 930 1184 941 1065H1236C1231 1327 1015 1510 685 1510C361 1510 125 1330 125 1061C125 844 276 717 528 656L692 615C854 575 949 528 949 426C949 313 841 236 678 236C513 236 392 311 382 462H85C94 145 323 -22 681 -22Z" fill="#000000" transform="translate(181.20,58.00) scale(0.026367,-0.026367)"/>
+      <path d="M135 0H440V487H709C1052 487 1249 692 1249 987C1249 1280 1055 1490 716 1490H135ZM440 733V1238H659C846 1238 934 1137 934 987C934 837 846 733 660 733Z" fill="#000000" transform="translate(215.05,58.00) scale(0.026367,-0.026367)"/>
+    </g>
+
+    <!-- Square dot — #60A5FA with subtle glow -->
+    <rect id="dot" x="250.54" y="47.00" width="12" height="12"
+          fill="#60A5FA"
+          filter="url(#dot-glow)"/>
+  </g>
+</svg>

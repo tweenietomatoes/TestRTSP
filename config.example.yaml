@@ -1,0 +1,67 @@
+# TestRTSP — Configuration
+#
+# cp config.example.yaml config.yaml
+# Edit with your camera details, then run:
+#   sudo python3 testrtsp.py -c config.yaml
+
+cameras:
+  # --- Multi-stream, IPv4 with port ---
+  - name: "Front Door"
+    streams:
+      - label: "main"
+        url: "rtsp://admin:password@192.168.1.100:554/cam/realmonitor?channel=1&subtype=0"
+        expected_fps: 25                    # optional
+        expected_bitrate_kbps: 4096         # optional
+      - label: "sub"
+        url: "rtsp://admin:password@192.168.1.100:554/cam/realmonitor?channel=1&subtype=1"
+        expected_fps: 15
+        expected_bitrate_kbps: 512
+    transports: [tcp]                       # [tcp], [udp], or [tcp, udp]
+
+  # --- IPv4, default port (554 implied) ---
+  #- name: "Garage"
+  #  streams:
+  #    - label: "main"
+  #      url: "rtsp://admin:password@192.168.1.101/stream1"
+  #  transports: [tcp, udp]
+
+  # --- Hostname (DNS) ---
+  #- name: "Office"
+  #  streams:
+  #    - label: "main"
+  #      url: "rtsp://admin:password@cam-office.local:554/stream1"
+  #    - label: "sub"
+  #      url: "rtsp://admin:password@cam-office.local:554/stream2"
+  #      expected_fps: 15
+
+  # --- IPv6 ---
+  #- name: "Lab"
+  #  streams:
+  #    - label: "main"
+  #      url: "rtsp://admin:password@[fd12:3456:789a::1]:554/live"
+
+  # --- IPv6 link-local ---
+  #- name: "Bench"
+  #  streams:
+  #    - label: "main"
+  #      url: "rtsp://admin:password@[fe80::1%25eth0]:554/stream1"
+
+  # --- No credentials (open stream) ---
+  #- name: "Public Cam"
+  #  streams:
+  #    - label: "main"
+  #      url: "rtsp://203.0.113.50:554/live"
+
+  # --- Minimal (no expected values, defaults to TCP) ---
+  #- name: "Backyard"
+  #  streams:
+  #    - label: "main"
+  #      url: "rtsp://admin:password@192.168.1.102:554/live"
+
+settings:
+  duration: 60                  # seconds (minimum 5)
+  ping_interval: 0.2            # below 1s needs root
+  freeze_threshold_sec: 1.0     # PTS gap longer than this = freeze
+  warmup_sec: 3                 # excluded from metrics
+  max_restarts: 3               # ffmpeg crash restarts (0 = disable)
+  output_dir: "./reports"
